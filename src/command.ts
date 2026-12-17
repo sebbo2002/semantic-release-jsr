@@ -1,8 +1,6 @@
 import type {
-    FailContext,
     PrepareContext,
     PublishContext,
-    SuccessContext,
     VerifyConditionsContext,
 } from 'semantic-release';
 
@@ -12,14 +10,10 @@ import {
     generatePublishResponse,
     parseConfig,
     publish as publishUtil,
-    removeTemporaryBinFolder,
     updateVersionJson,
 } from './utils.ts';
 
-export async function fail(pluginConfig: PluginConfig, context: FailContext) {
-    context.logger.log('Removing temporary folder');
-    await removeTemporaryBinFolder();
-}
+export async function fail(): Promise<void> {}
 
 export async function prepare(
     pluginConfig: PluginConfig,
@@ -41,13 +35,7 @@ export async function publish(
     return generatePublishResponse(config, context);
 }
 
-export async function success(
-    pluginConfig: PluginConfig,
-    context: SuccessContext,
-) {
-    context.logger.log('Removing temporary folder');
-    await removeTemporaryBinFolder();
-}
+export async function success(): Promise<void> {}
 
 export async function verifyConditions(
     pluginConfig: PluginConfig,
