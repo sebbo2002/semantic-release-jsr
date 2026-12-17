@@ -6,11 +6,11 @@ import type {
 } from 'semantic-release';
 
 import SemanticReleaseError from '@semantic-release/error';
-import { publish as jsrPublish } from 'jsr';
-import { existsSync, mkdtempSync } from 'node:fs';
-import { readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 
 import type {
     NormalizedPluginConfig,
@@ -75,15 +75,12 @@ export async function parseConfig(
             versionJsonPaths,
         },
         publish: {
-            binFolder: getTemporaryBinFolder(),
-            canary: false,
-            pkgJsonPath: pkgJsonPath,
             publishArgs,
         },
     };
 }
 
-let temporaryBinFolder: string | undefined;
+let jsrBinPathCache: string | undefined;
 export function generatePublishResponse(
     config: NormalizedPluginConfig,
     context: PublishResponseContext,
@@ -99,19 +96,36 @@ export function generatePublishResponse(
     };
 }
 
-export function getTemporaryBinFolder(): string {
-    if (temporaryBinFolder) {
-        return temporaryBinFolder;
+export function getJsrBinPath(): string {
+    if (jsrBinPathCache) {
+        return jsrBinPathCache;
     }
 
-    const path = mkdtempSync(join(tmpdir(), 'semantic-release-jsr-'));
-    temporaryBinFolder = path;
-    return path;
+    const require = createRequire(import.meta.url);
+    const pkgJsonPath = require.resolve('jsr/package.json');
+    const pkgJson = JSON.parse(readFileSync(pkgJsonPath, 'utf8'));
+    const bin =
+        typeof pkgJson.bin === 'string' ? pkgJson.bin : pkgJson.bin?.jsr;
+    if (typeof bin !== 'string' || !bin) {
+        throw new Error(
+            'Could not resolve the jsr binary from jsr/package.json',
+        );
+    }
+
+    jsrBinPathCache = join(dirname(pkgJsonPath), bin);
+    return jsrBinPathCache;
+}
+
+export function getPublishArgs(config: NormalizedPluginConfig): string[] {
+    return [
+        'publish',
+        ...config.publish.publishArgs.filter((arg) => arg !== '--verbose'),
+    ];
 }
 
 export async function publish(
     config: NormalizedPluginConfig,
-    context: VerifyConditionsContext,
+    context: PublishContext | VerifyConditionsContext,
 ): Promise<void> {
     context.logger.log(
         `Run jsr publish in ${config.cwd} with ${JSON.stringify(config.publish)}`,
@@ -119,7 +133,42 @@ export async function publish(
 
     const ms = Date.now();
     try {
-        await jsrPublish(config.cwd, config.publish);
+        const binPath = getJsrBinPath();
+        await new Promise<void>((resolve, reject) => {
+            const child = spawn(
+                process.execPath,
+                [binPath, ...getPublishArgs(config)],
+                {
+                    cwd: config.cwd,
+                    env: process.env,
+                    stdio: 'inherit',
+                },
+            );
+            child.on('error', (error) => {
+                reject(
+                    new Error(`Failed to spawn jsr publish: ${error.message}`, {
+                        cause: error,
+                    }),
+                );
+            });
+            child.on('exit', (code, signal) => {
+                if (code === 0) {
+                    resolve();
+                } else if (signal) {
+                    reject(
+                        new Error(
+                            `jsr publish was terminated by signal ${signal}`,
+                        ),
+                    );
+                } else {
+                    reject(
+                        new Error(
+                            `jsr publish exited with a non-zero exit code (${code})`,
+                        ),
+                    );
+                }
+            });
+        });
         context.logger.log(
             `jsr publish run successfully (took ${Date.now() - ms} ms)`,
         );
@@ -127,13 +176,6 @@ export async function publish(
         context.logger.log(`jsr publish failed after ${Date.now() - ms} ms:`);
         context.logger.error(error instanceof Error ? error.stack : error);
         throw error;
-    }
-}
-
-export async function removeTemporaryBinFolder() {
-    if (temporaryBinFolder) {
-        await rm(temporaryBinFolder, { force: true, recursive: true });
-        temporaryBinFolder = undefined;
     }
 }
 

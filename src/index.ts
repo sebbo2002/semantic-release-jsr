@@ -18,9 +18,7 @@ export {
 
 export {
     generatePublishResponse,
-    getTemporaryBinFolder,
     publish as jsrPublish,
     parseConfig,
-    removeTemporaryBinFolder,
     updateVersionJson,
 } from './utils.ts';

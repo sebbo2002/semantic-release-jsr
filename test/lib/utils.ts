@@ -1,18 +1,26 @@
 'use strict';
 
 import * as assert from 'node:assert';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import {
+    chmod,
+    mkdtemp,
+    readFile,
+    realpath,
+    rm,
+    writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import {
     generatePublishResponse,
+    jsrPublish,
     type NormalizedPluginConfig,
     parseConfig,
     type PublishResponseContext,
-    removeTemporaryBinFolder,
     updateVersionJson,
 } from '../../src/index.ts';
+import { getPublishArgs } from '../../src/utils.ts';
 
 describe('Utils', function () {
     describe('parseConfig()', function () {
@@ -25,16 +33,122 @@ describe('Utils', function () {
                 versionJsonPaths: [result.cwd + '/package.json'],
             });
 
-            assert.ok(typeof result.publish, 'object');
-            assert.strictEqual(
-                result.publish.pkgJsonPath,
-                result.cwd + '/package.json',
-            );
-            assert.deepStrictEqual(result.publish.publishArgs, [
+            assert.deepStrictEqual(result.publish, {
+                publishArgs: ['--allow-dirty'],
+            });
+        });
+        it('should omit --allow-dirty when allowDirty is false', async function () {
+            const result = await parseConfig({ allowDirty: false });
+            assert.deepStrictEqual(result.publish, { publishArgs: [] });
+        });
+        it('should preserve custom publishArgs without duplicating --allow-dirty', async function () {
+            const result = await parseConfig({
+                publishArgs: ['--foo', '--allow-dirty'],
+            });
+            assert.deepStrictEqual(result.publish, {
+                publishArgs: ['--foo', '--allow-dirty'],
+            });
+        });
+        it('should append --allow-dirty to custom publishArgs', async function () {
+            const result = await parseConfig({ publishArgs: ['--foo'] });
+            assert.deepStrictEqual(result.publish, {
+                publishArgs: ['--foo', '--allow-dirty'],
+            });
+        });
+    });
+    describe('getPublishArgs()', function () {
+        it('should prepend publish and filter --verbose', function () {
+            const config: NormalizedPluginConfig = {
+                cwd: process.cwd(),
+                name: 'test',
+                prepare: { versionJsonPaths: [] },
+                publish: {
+                    publishArgs: ['--allow-dirty', '--verbose', '--foo'],
+                },
+            };
+            assert.deepStrictEqual(getPublishArgs(config), [
+                'publish',
                 '--allow-dirty',
+                '--foo',
             ]);
+        });
+    });
+    describe('publish()', function () {
+        let originalBinPath: string | undefined;
 
-            await removeTemporaryBinFolder();
+        beforeEach(function () {
+            originalBinPath = process.env.JSR_BIN_PATH;
+        });
+
+        afterEach(function () {
+            if (originalBinPath === undefined) {
+                delete process.env.JSR_BIN_PATH;
+            } else {
+                process.env.JSR_BIN_PATH = originalBinPath;
+            }
+        });
+
+        it('should reject on non-zero exit code', async function () {
+            process.env.JSR_BIN_PATH = '/usr/bin/false';
+            const config: NormalizedPluginConfig = {
+                cwd: process.cwd(),
+                name: 'test',
+                prepare: { versionJsonPaths: [] },
+                publish: { publishArgs: ['--allow-dirty'] },
+            };
+            const context = {
+                logger: {
+                    error: () => {},
+                    log: () => {},
+                },
+            } as never;
+
+            await assert.rejects(
+                jsrPublish(config, context),
+                /non-zero exit code/,
+            );
+        });
+
+        it('should forward cwd and arguments to the jsr binary', async function () {
+            const tmpDir = await mkdtemp(
+                join(tmpdir(), 'semantic-release-jsr-'),
+            );
+            try {
+                const outPath = join(tmpDir, 'out.txt');
+                const fakeBin = join(tmpDir, 'fake-jsr.sh');
+                await writeFile(
+                    fakeBin,
+                    `#!/bin/sh\n{\n  printf 'cwd=%s\\n' "$PWD"\n  for arg in "$@"; do printf 'arg=%s\\n' "$arg"; done\n} > '${outPath}'\n`,
+                    'utf8',
+                );
+                await chmod(fakeBin, 0o755);
+                process.env.JSR_BIN_PATH = fakeBin;
+
+                const config: NormalizedPluginConfig = {
+                    cwd: tmpDir,
+                    name: 'test',
+                    prepare: { versionJsonPaths: [] },
+                    publish: {
+                        publishArgs: ['--allow-dirty', '--verbose'],
+                    },
+                };
+                const context = {
+                    logger: {
+                        error: () => {},
+                        log: () => {},
+                    },
+                } as never;
+
+                await jsrPublish(config, context);
+                const output = await readFile(outPath, 'utf8');
+                const resolvedTmpDir = await realpath(tmpDir);
+                assert.strictEqual(
+                    output,
+                    `cwd=${resolvedTmpDir}\narg=publish\narg=--allow-dirty\n`,
+                );
+            } finally {
+                await rm(tmpDir, { force: true, recursive: true });
+            }
         });
     });
     describe('generatePublishResponse()', function () {
@@ -46,9 +160,6 @@ describe('Utils', function () {
                     versionJsonPaths: [],
                 },
                 publish: {
-                    binFolder: '',
-                    canary: false,
-                    pkgJsonPath: '',
                     publishArgs: [],
                 },
             };
@@ -78,9 +189,6 @@ describe('Utils', function () {
                     versionJsonPaths: [],
                 },
                 publish: {
-                    binFolder: '',
-                    canary: false,
-                    pkgJsonPath: '',
                     publishArgs: [],
                 },
             };

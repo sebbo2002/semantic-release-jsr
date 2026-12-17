@@ -1,4 +1,3 @@
-import type { PublishOptions } from 'jsr';
 import type { NextRelease } from 'semantic-release';
 
 export interface NormalizedPluginConfig {
@@ -7,7 +6,9 @@ export interface NormalizedPluginConfig {
     prepare: {
         versionJsonPaths: string[];
     };
-    publish: PublishOptions;
+    publish: {
+        publishArgs: string[];
+    };
 }
 
 export interface PluginConfig {
