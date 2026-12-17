@@ -1,3 +1,18 @@
+# [5.0.0](https://github.com/sebbo2002/semantic-release-jsr/compare/v4.0.3...v5.0.0) (2026-12-17)
+
+### Bug Fixes
+
+- use jsr CLI instead of removed library API ([b87f5e6](https://github.com/sebbo2002/semantic-release-jsr/commit/b87f5e647baca1ecb38ba14381cda2c7e914703e))
+
+### BREAKING CHANGES
+
+- The plugin now requires `jsr` >= 0.15 and delegates to the
+  `jsr` CLI wrapper. Removed Deno-specific flags (`--unstable-bare-node-builtins`
+  and `--unstable-byonm`) must be removed from `publishArgs`; the plugin no
+  longer manages or cleans up a temporary bin folder, and `binFolder`/`canary`
+  are no longer part of the internal publish config. The `fail` and `success`
+  hooks are now no-ops retained for semantic-release compatibility.
+
 ## [4.0.3](https://github.com/sebbo2002/semantic-release-jsr/compare/v4.0.2...v4.0.3) (2026-11-18)
 
 ### Bug Fixes
