@@ -5,9 +5,9 @@
     "passes": 23,
     "pending": 0,
     "failures": 0,
-    "start": "2026-12-17T19:59:15.846Z",
-    "end": "2026-12-17T19:59:15.986Z",
-    "duration": 140,
+    "start": "2026-12-22T18:24:42.106Z",
+    "end": "2026-12-22T18:24:42.237Z",
+    "duration": 131,
     "testsRegistered": 23,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "cf8a6577-ca54-46aa-8a37-b4e56b0b7ba7",
+      "uuid": "e54e9f0a-69d9-4683-a3c7-fb62c8125e3a",
       "title": "",
       "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
       "file": "/test/lib/utils.ts",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "0d3fdbed-82c2-42d6-a742-84fca11b6b22",
+          "uuid": "c249311d-0d2d-4a23-90eb-8809c9348632",
           "title": "Utils",
           "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
           "file": "/test/lib/utils.ts",
@@ -36,7 +36,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "18ef8568-029c-49ca-986c-e78ce68d657b",
+              "uuid": "56128161-8b25-4ab1-81ae-9ca18e497ca6",
               "title": "parseConfig()",
               "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
               "file": "/test/lib/utils.ts",
@@ -47,7 +47,7 @@
                   "title": "should omit --allow-dirty when allowDirty is false",
                   "fullTitle": "Utils parseConfig() should omit --allow-dirty when allowDirty is false",
                   "timedOut": false,
-                  "duration": 0,
+                  "duration": 1,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -56,8 +56,8 @@
                   "context": null,
                   "code": "const result=await(0,import_src.parseConfig)({allowDirty:false});assert.deepStrictEqual(result.publish,{publishArgs:[]})",
                   "err": {},
-                  "uuid": "7c1ce466-5c7a-4465-a341-d7df801bb505",
-                  "parentUUID": "18ef8568-029c-49ca-986c-e78ce68d657b",
+                  "uuid": "6b7e5ce3-5631-4b2a-b869-177cc2afe305",
+                  "parentUUID": "56128161-8b25-4ab1-81ae-9ca18e497ca6",
                   "isHook": false,
                   "skipped": false
                 },
@@ -74,8 +74,8 @@
                   "context": null,
                   "code": "const result=await(0,import_src.parseConfig)({publishArgs:[\"--foo\",\"--allow-dirty\"]});assert.deepStrictEqual(result.publish,{publishArgs:[\"--foo\",\"--allow-dirty\"]})",
                   "err": {},
-                  "uuid": "6a07d79e-5edd-487a-a484-63f027c65866",
-                  "parentUUID": "18ef8568-029c-49ca-986c-e78ce68d657b",
+                  "uuid": "cad042ef-6cb0-4bb1-9e87-34f7858bede5",
+                  "parentUUID": "56128161-8b25-4ab1-81ae-9ca18e497ca6",
                   "isHook": false,
                   "skipped": false
                 },
@@ -83,7 +83,7 @@
                   "title": "should append --allow-dirty to custom publishArgs",
                   "fullTitle": "Utils parseConfig() should append --allow-dirty to custom publishArgs",
                   "timedOut": false,
-                  "duration": 1,
+                  "duration": 0,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -92,17 +92,17 @@
                   "context": null,
                   "code": "const result=await(0,import_src.parseConfig)({publishArgs:[\"--foo\"]});assert.deepStrictEqual(result.publish,{publishArgs:[\"--foo\",\"--allow-dirty\"]})",
                   "err": {},
-                  "uuid": "94e38941-e472-44ad-85dc-1d1a914d329f",
-                  "parentUUID": "18ef8568-029c-49ca-986c-e78ce68d657b",
+                  "uuid": "55ef462c-9778-4358-ac3f-6680bafbb2c8",
+                  "parentUUID": "56128161-8b25-4ab1-81ae-9ca18e497ca6",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "7c1ce466-5c7a-4465-a341-d7df801bb505",
-                "6a07d79e-5edd-487a-a484-63f027c65866",
-                "94e38941-e472-44ad-85dc-1d1a914d329f"
+                "6b7e5ce3-5631-4b2a-b869-177cc2afe305",
+                "cad042ef-6cb0-4bb1-9e87-34f7858bede5",
+                "55ef462c-9778-4358-ac3f-6680bafbb2c8"
               ],
               "failures": [],
               "pending": [],
@@ -113,7 +113,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "80eda4b2-1830-40e6-ad97-e98225468c78",
+              "uuid": "bd5bc39f-fc13-416e-85a9-27d18a0cdde5",
               "title": "getPublishArgs()",
               "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
               "file": "/test/lib/utils.ts",
@@ -133,15 +133,15 @@
                   "context": null,
                   "code": "const config={cwd:process.cwd(),name:\"test\",prepare:{versionJsonPaths:[]},publish:{publishArgs:[\"--allow-dirty\",\"--verbose\",\"--foo\"]}};assert.deepStrictEqual((0,import_utils.getPublishArgs)(config),[\"publish\",\"--allow-dirty\",\"--foo\"])",
                   "err": {},
-                  "uuid": "89a52d74-04ca-42da-b812-268f0bb5f3c5",
-                  "parentUUID": "80eda4b2-1830-40e6-ad97-e98225468c78",
+                  "uuid": "cfa6a519-f0df-45dc-afa1-6c1a97abf5f6",
+                  "parentUUID": "bd5bc39f-fc13-416e-85a9-27d18a0cdde5",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "89a52d74-04ca-42da-b812-268f0bb5f3c5"
+                "cfa6a519-f0df-45dc-afa1-6c1a97abf5f6"
               ],
               "failures": [],
               "pending": [],
@@ -152,7 +152,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "dbe8e60e-2f99-4a10-93f8-4b205f0c1ad8",
+              "uuid": "4074762c-06a4-4e19-90da-73a1cf52050e",
               "title": "publish()",
               "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
               "file": "/test/lib/utils.ts",
@@ -161,7 +161,7 @@
                   "title": "\"before each\" hook in \"publish()\"",
                   "fullTitle": "Utils publish() \"before each\" hook in \"publish()\"",
                   "timedOut": false,
-                  "duration": 1,
+                  "duration": 0,
                   "state": null,
                   "speed": null,
                   "pass": false,
@@ -170,8 +170,8 @@
                   "context": null,
                   "code": "originalBinPath=process.env.JSR_BIN_PATH",
                   "err": {},
-                  "uuid": "682e573c-5255-453a-b632-8f574e5925a1",
-                  "parentUUID": "dbe8e60e-2f99-4a10-93f8-4b205f0c1ad8",
+                  "uuid": "eebbe6c5-263c-400e-99c7-5872be59a1f8",
+                  "parentUUID": "4074762c-06a4-4e19-90da-73a1cf52050e",
                   "isHook": true,
                   "skipped": false
                 }
@@ -190,8 +190,8 @@
                   "context": null,
                   "code": "if(originalBinPath===void 0){delete process.env.JSR_BIN_PATH}else{process.env.JSR_BIN_PATH=originalBinPath}",
                   "err": {},
-                  "uuid": "40952acf-c745-4164-9284-ee0d7f01a212",
-                  "parentUUID": "dbe8e60e-2f99-4a10-93f8-4b205f0c1ad8",
+                  "uuid": "7a65af6c-b413-4f4d-9acd-5b166460d05b",
+                  "parentUUID": "4074762c-06a4-4e19-90da-73a1cf52050e",
                   "isHook": true,
                   "skipped": false
                 }
@@ -201,7 +201,7 @@
                   "title": "should reject on non-zero exit code",
                   "fullTitle": "Utils publish() should reject on non-zero exit code",
                   "timedOut": false,
-                  "duration": 55,
+                  "duration": 49,
                   "state": "passed",
                   "speed": "medium",
                   "pass": true,
@@ -210,8 +210,8 @@
                   "context": null,
                   "code": "process.env.JSR_BIN_PATH=\"/usr/bin/false\";const config={cwd:process.cwd(),name:\"test\",prepare:{versionJsonPaths:[]},publish:{publishArgs:[\"--allow-dirty\"]}};const context={logger:{error:__name(()=>{},\"error\"),log:__name(()=>{},\"log\")}};await assert.rejects((0,import_src.jsrPublish)(config,context),/non-zero exit code/)",
                   "err": {},
-                  "uuid": "cd60d48d-9b07-4bb8-92e3-ee59f82d5c4c",
-                  "parentUUID": "dbe8e60e-2f99-4a10-93f8-4b205f0c1ad8",
+                  "uuid": "6f436949-bdbf-4339-a38d-ebac1f449198",
+                  "parentUUID": "4074762c-06a4-4e19-90da-73a1cf52050e",
                   "isHook": false,
                   "skipped": false
                 },
@@ -219,7 +219,7 @@
                   "title": "should forward cwd and arguments to the jsr binary",
                   "fullTitle": "Utils publish() should forward cwd and arguments to the jsr binary",
                   "timedOut": false,
-                  "duration": 51,
+                  "duration": 48,
                   "state": "passed",
                   "speed": "medium",
                   "pass": true,
@@ -228,27 +228,27 @@
                   "context": null,
                   "code": "const tmpDir=await(0,import_promises.mkdtemp)((0,import_node_path.join)((0,import_node_os.tmpdir)(),\"semantic-release-jsr-\"));try{const outPath=(0,import_node_path.join)(tmpDir,\"out.txt\");const fakeBin=(0,import_node_path.join)(tmpDir,\"fake-jsr.sh\");await(0,import_promises.writeFile)(fakeBin,`#!/bin/sh\n{\n  printf 'cwd=%s\\\\n' \"$PWD\"\n  for arg in \"$@\"; do printf 'arg=%s\\\\n' \"$arg\"; done\n} > '${outPath}'\n`,\"utf8\");await(0,import_promises.chmod)(fakeBin,493);process.env.JSR_BIN_PATH=fakeBin;const config={cwd:tmpDir,name:\"test\",prepare:{versionJsonPaths:[]},publish:{publishArgs:[\"--allow-dirty\",\"--verbose\"]}};const context={logger:{error:__name(()=>{},\"error\"),log:__name(()=>{},\"log\")}};await(0,import_src.jsrPublish)(config,context);const output=await(0,import_promises.readFile)(outPath,\"utf8\");const resolvedTmpDir=await(0,import_promises.realpath)(tmpDir);assert.strictEqual(output,`cwd=${resolvedTmpDir}\narg=publish\narg=--allow-dirty\n`)}finally{await(0,import_promises.rm)(tmpDir,{force:true,recursive:true})}",
                   "err": {},
-                  "uuid": "cc413746-87eb-4cdb-a02c-97df4247c0b9",
-                  "parentUUID": "dbe8e60e-2f99-4a10-93f8-4b205f0c1ad8",
+                  "uuid": "c3badcbf-0922-449b-ac15-f76145eb9717",
+                  "parentUUID": "4074762c-06a4-4e19-90da-73a1cf52050e",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "cd60d48d-9b07-4bb8-92e3-ee59f82d5c4c",
-                "cc413746-87eb-4cdb-a02c-97df4247c0b9"
+                "6f436949-bdbf-4339-a38d-ebac1f449198",
+                "c3badcbf-0922-449b-ac15-f76145eb9717"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 106,
+              "duration": 97,
               "root": false,
               "rootEmpty": false,
               "_timeout": 2000
             },
             {
-              "uuid": "7fc07ae0-d42c-48bd-a418-3de6e73095db",
+              "uuid": "f49a3c83-50fd-40de-83c1-bffc60906571",
               "title": "generatePublishResponse()",
               "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
               "file": "/test/lib/utils.ts",
@@ -268,8 +268,8 @@
                   "context": null,
                   "code": "const config={cwd:process.cwd(),name:\"@sebbo2002/ical-generator\",prepare:{versionJsonPaths:[]},publish:{publishArgs:[]}};const context={nextRelease:{channel:\"\",gitHead:\"\",gitTag:\"v1.2.3\",name:\"v1.2.3\",notes:\"# [1.2.3](\\u2026)\",type:\"patch\",version:\"1.2.3\"}};const response=(0,import_src.generatePublishResponse)(config,context);assert.deepStrictEqual(response,{name:\"JSR.io\",url:\"https://jsr.io/@sebbo2002/ical-generator@1.2.3\"})",
                   "err": {},
-                  "uuid": "aa93daa7-c2d2-4dfd-abb2-3c2b41c04dfe",
-                  "parentUUID": "7fc07ae0-d42c-48bd-a418-3de6e73095db",
+                  "uuid": "2e6c09a6-45f2-4440-a4d4-549324fbf3f9",
+                  "parentUUID": "f49a3c83-50fd-40de-83c1-bffc60906571",
                   "isHook": false,
                   "skipped": false
                 },
@@ -286,16 +286,16 @@
                   "context": null,
                   "code": "const config={cwd:process.cwd(),name:\"@sebbo2002/ical-generator\",prepare:{versionJsonPaths:[]},publish:{publishArgs:[]}};const context={};const response=(0,import_src.generatePublishResponse)(config,context);assert.deepStrictEqual(response,{name:\"JSR.io\",url:\"https://jsr.io/@sebbo2002/ical-generator/versions\"})",
                   "err": {},
-                  "uuid": "a24d88ae-394f-41c7-90cf-71fd9c17bbe2",
-                  "parentUUID": "7fc07ae0-d42c-48bd-a418-3de6e73095db",
+                  "uuid": "cd1cb242-9d82-4c9a-b750-c506330ce50d",
+                  "parentUUID": "f49a3c83-50fd-40de-83c1-bffc60906571",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "aa93daa7-c2d2-4dfd-abb2-3c2b41c04dfe",
-                "a24d88ae-394f-41c7-90cf-71fd9c17bbe2"
+                "2e6c09a6-45f2-4440-a4d4-549324fbf3f9",
+                "cd1cb242-9d82-4c9a-b750-c506330ce50d"
               ],
               "failures": [],
               "pending": [],
@@ -306,7 +306,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "8d263ad5-f634-49b2-be8f-53e45b36a81c",
+              "uuid": "4cdd691d-55af-4fbb-819e-c07312e35a7f",
               "title": "updateVersionJson()",
               "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
               "file": "/test/lib/utils.ts",
@@ -324,8 +324,8 @@
                   "context": null,
                   "code": "tmpDir=await(0,import_promises.mkdtemp)((0,import_node_path.join)((0,import_node_os.tmpdir)(),\"semantic-release-jsr-\"));filePath=(0,import_node_path.join)(tmpDir,\"package.json\")",
                   "err": {},
-                  "uuid": "7a45581f-aab4-41c6-88e0-49bd7515158e",
-                  "parentUUID": "8d263ad5-f634-49b2-be8f-53e45b36a81c",
+                  "uuid": "a162d9e8-c8bc-4d00-8756-9b72ae25ba7d",
+                  "parentUUID": "4cdd691d-55af-4fbb-819e-c07312e35a7f",
                   "isHook": true,
                   "skipped": false
                 }
@@ -344,8 +344,8 @@
                   "context": null,
                   "code": "await(0,import_promises.rm)(tmpDir,{force:true,recursive:true})",
                   "err": {},
-                  "uuid": "95df0667-e5d4-421a-bd0a-ae9bba5f8b8e",
-                  "parentUUID": "8d263ad5-f634-49b2-be8f-53e45b36a81c",
+                  "uuid": "eb4a80cf-7953-4633-b28f-7be4bd7b6097",
+                  "parentUUID": "4cdd691d-55af-4fbb-819e-c07312e35a7f",
                   "isHook": true,
                   "skipped": false
                 }
@@ -355,7 +355,7 @@
                   "title": "should throw an error if the version could not be replaced",
                   "fullTitle": "Utils updateVersionJson() should throw an error if the version could not be replaced",
                   "timedOut": false,
-                  "duration": 0,
+                  "duration": 1,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -364,15 +364,15 @@
                   "context": null,
                   "code": "const mockFile=\"{}\";await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.3\"}};await assert.rejects((0,import_src.updateVersionJson)(filePath,context),/Failed to replace version in/)",
                   "err": {},
-                  "uuid": "ff15bbeb-ba70-48af-8344-9b8ae974654f",
-                  "parentUUID": "8d263ad5-f634-49b2-be8f-53e45b36a81c",
+                  "uuid": "165bec7b-fa0f-4d83-ba31-938b95fe6016",
+                  "parentUUID": "4cdd691d-55af-4fbb-819e-c07312e35a7f",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [
                 {
-                  "uuid": "9417779a-79f7-4176-a130-7d650048ad56",
+                  "uuid": "adb1c815-7a09-4dcd-805b-3b5c8d35974d",
                   "title": "different version",
                   "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
                   "file": "/test/lib/utils.ts",
@@ -383,7 +383,7 @@
                       "title": "should update version if they are different",
                       "fullTitle": "Utils updateVersionJson() different version should update version if they are different",
                       "timedOut": false,
-                      "duration": 1,
+                      "duration": 0,
                       "state": "passed",
                       "speed": "fast",
                       "pass": true,
@@ -392,8 +392,8 @@
                       "context": null,
                       "code": "const mockFile='{ \"version\": \"1.2.3\" }';await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,'{ \"version\": \"1.2.4\" }')",
                       "err": {},
-                      "uuid": "1708733b-0e3e-49b2-b292-759a1ad41f58",
-                      "parentUUID": "9417779a-79f7-4176-a130-7d650048ad56",
+                      "uuid": "505dfd92-171f-4076-aad5-a3edcec5dfed",
+                      "parentUUID": "adb1c815-7a09-4dcd-805b-3b5c8d35974d",
                       "isHook": false,
                       "skipped": false
                     },
@@ -410,8 +410,8 @@
                       "context": null,
                       "code": "const mockFile='{\"version\":\"1.2.3\"}';await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,'{\"version\":\"1.2.4\"}')",
                       "err": {},
-                      "uuid": "50549f40-7d28-4ec2-bc86-f4344c682158",
-                      "parentUUID": "9417779a-79f7-4176-a130-7d650048ad56",
+                      "uuid": "a00971af-82be-486f-8b29-d0844e99ea9a",
+                      "parentUUID": "adb1c815-7a09-4dcd-805b-3b5c8d35974d",
                       "isHook": false,
                       "skipped": false
                     },
@@ -419,7 +419,7 @@
                       "title": "should update version if they are different (mixed whitespace)",
                       "fullTitle": "Utils updateVersionJson() different version should update version if they are different (mixed whitespace)",
                       "timedOut": false,
-                      "duration": 1,
+                      "duration": 0,
                       "state": "passed",
                       "speed": "fast",
                       "pass": true,
@@ -428,8 +428,8 @@
                       "context": null,
                       "code": "const mockFile='{\"version\"   :\"1.2.3\"   }';await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,'{\"version\"   :\"1.2.4\"   }')",
                       "err": {},
-                      "uuid": "ab384e8b-90f1-4674-a579-08c6c5e38f87",
-                      "parentUUID": "9417779a-79f7-4176-a130-7d650048ad56",
+                      "uuid": "7024e630-9e4b-48b5-b015-5ef609c505df",
+                      "parentUUID": "adb1c815-7a09-4dcd-805b-3b5c8d35974d",
                       "isHook": false,
                       "skipped": false
                     },
@@ -446,29 +446,29 @@
                       "context": null,
                       "code": "const mockFile='{ \"version\": \"1.2.3-beta.3\" }';await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.3-beta.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,'{ \"version\": \"1.2.3-beta.4\" }')",
                       "err": {},
-                      "uuid": "0aa16932-8568-44ff-9137-b62a6b2b5750",
-                      "parentUUID": "9417779a-79f7-4176-a130-7d650048ad56",
+                      "uuid": "36ce2631-dabe-4efe-9f6f-063976c5c9fe",
+                      "parentUUID": "adb1c815-7a09-4dcd-805b-3b5c8d35974d",
                       "isHook": false,
                       "skipped": false
                     }
                   ],
                   "suites": [],
                   "passes": [
-                    "1708733b-0e3e-49b2-b292-759a1ad41f58",
-                    "50549f40-7d28-4ec2-bc86-f4344c682158",
-                    "ab384e8b-90f1-4674-a579-08c6c5e38f87",
-                    "0aa16932-8568-44ff-9137-b62a6b2b5750"
+                    "505dfd92-171f-4076-aad5-a3edcec5dfed",
+                    "a00971af-82be-486f-8b29-d0844e99ea9a",
+                    "7024e630-9e4b-48b5-b015-5ef609c505df",
+                    "36ce2631-dabe-4efe-9f6f-063976c5c9fe"
                   ],
                   "failures": [],
                   "pending": [],
                   "skipped": [],
-                  "duration": 3,
+                  "duration": 1,
                   "root": false,
                   "rootEmpty": false,
                   "_timeout": 2000
                 },
                 {
-                  "uuid": "4d652191-c805-49bc-b09f-5317e699ad5d",
+                  "uuid": "2d3f1689-0740-4203-8d5c-212533d76904",
                   "title": "same version",
                   "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
                   "file": "/test/lib/utils.ts",
@@ -488,15 +488,15 @@
                       "context": null,
                       "code": "const mockFile='{ \"version\": \"1.2.3\" }';await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");let matched=false;const context={logger:{log:__name(msg=>{if(typeof msg===\"string\"){const match=msg.match(/Skipped, (.+) is already up to date/);if(match){assert.strictEqual(match[1],filePath);matched=true}}},\"log\")},nextRelease:{version:\"1.2.3\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,mockFile);assert.ok(matched)",
                       "err": {},
-                      "uuid": "88f466f9-86d3-4901-8c64-29aa2fe0ee7d",
-                      "parentUUID": "4d652191-c805-49bc-b09f-5317e699ad5d",
+                      "uuid": "1ea4173c-37f1-4228-9a7d-fc68f4379e40",
+                      "parentUUID": "2d3f1689-0740-4203-8d5c-212533d76904",
                       "isHook": false,
                       "skipped": false
                     }
                   ],
                   "suites": [],
                   "passes": [
-                    "88f466f9-86d3-4901-8c64-29aa2fe0ee7d"
+                    "1ea4173c-37f1-4228-9a7d-fc68f4379e40"
                   ],
                   "failures": [],
                   "pending": [],
@@ -507,7 +507,7 @@
                   "_timeout": 2000
                 },
                 {
-                  "uuid": "259da518-a639-4073-86de-396ef6ed00e9",
+                  "uuid": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                   "title": "top-level version with other \"version\" keys",
                   "fullFile": "/home/runner/work/semantic-release-jsr/semantic-release-jsr/test/lib/utils.ts",
                   "file": "/test/lib/utils.ts",
@@ -518,7 +518,7 @@
                       "title": "should update the top-level version if a nested version comes after it",
                       "fullTitle": "Utils updateVersionJson() top-level version with other \"version\" keys should update the top-level version if a nested version comes after it",
                       "timedOut": false,
-                      "duration": 1,
+                      "duration": 0,
                       "state": "passed",
                       "speed": "fast",
                       "pass": true,
@@ -527,8 +527,8 @@
                       "context": null,
                       "code": "const mockFile=`{\n  \"name\": \"test\",\n  \"version\": \"1.2.3\",\n  \"scripts\": {\n    \"version\": \"changeset version\"\n  }\n}`;await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,`{\n  \"name\": \"test\",\n  \"version\": \"1.2.4\",\n  \"scripts\": {\n    \"version\": \"changeset version\"\n  }\n}`)",
                       "err": {},
-                      "uuid": "d28e3fc3-5cea-477a-bd1a-c2efccc6d44a",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "40c06968-1b03-4021-afe1-c94b7f792a75",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     },
@@ -545,8 +545,8 @@
                       "context": null,
                       "code": "const mockFile=`{\n  \"scripts\": {\n    \"version\": \"changeset version\"\n  },\n  \"version\": \"1.2.3\"\n}`;await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,`{\n  \"scripts\": {\n    \"version\": \"changeset version\"\n  },\n  \"version\": \"1.2.4\"\n}`)",
                       "err": {},
-                      "uuid": "4ca208c4-0d29-4f4f-81c5-2b867050fcde",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "f2dec243-a931-4836-b0f3-c9e5b5ee4426",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     },
@@ -563,8 +563,8 @@
                       "context": null,
                       "code": "const mockFile=`{\n  \"exports\": \"./mod.ts\",\n  \"version\": \"1.2.3\",\n  \"devEngines\": {\n    \"runtime\": {\n      \"version\": \"deno\"\n    }\n  },\n  \"tasks\": {\n    \"version\": \"deno task v\"\n  }\n}`;await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,`{\n  \"exports\": \"./mod.ts\",\n  \"version\": \"1.2.4\",\n  \"devEngines\": {\n    \"runtime\": {\n      \"version\": \"deno\"\n    }\n  },\n  \"tasks\": {\n    \"version\": \"deno task v\"\n  }\n}`)",
                       "err": {},
-                      "uuid": "c08ec054-60e6-47ec-9093-fb1596428b7f",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "2d11ccde-a325-4d78-9ae7-bfbaf306ff3c",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     },
@@ -572,7 +572,7 @@
                       "title": "should update the top-level version in a deno.json style file",
                       "fullTitle": "Utils updateVersionJson() top-level version with other \"version\" keys should update the top-level version in a deno.json style file",
                       "timedOut": false,
-                      "duration": 0,
+                      "duration": 1,
                       "state": "passed",
                       "speed": "fast",
                       "pass": true,
@@ -581,8 +581,8 @@
                       "context": null,
                       "code": "const mockFile=`{\n  \"name\": \"@sebbo2002/test\",\n  \"version\": \"1.2.3\",\n  \"imports\": {\n    \"ver\": \"jsr:@x/version\"\n  },\n  \"tasks\": {\n    \"version\": \"echo\"\n  }\n}`;await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,`{\n  \"name\": \"@sebbo2002/test\",\n  \"version\": \"1.2.4\",\n  \"imports\": {\n    \"ver\": \"jsr:@x/version\"\n  },\n  \"tasks\": {\n    \"version\": \"echo\"\n  }\n}`)",
                       "err": {},
-                      "uuid": "25297b8b-0bb5-4298-b339-6e0826dfad98",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "95a69bd5-bacc-4fd4-b8c0-e443e5e35b08",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     },
@@ -590,7 +590,7 @@
                       "title": "should update the top-level version if a value equals \"version\" before the key",
                       "fullTitle": "Utils updateVersionJson() top-level version with other \"version\" keys should update the top-level version if a value equals \"version\" before the key",
                       "timedOut": false,
-                      "duration": 0,
+                      "duration": 1,
                       "state": "passed",
                       "speed": "fast",
                       "pass": true,
@@ -599,8 +599,8 @@
                       "context": null,
                       "code": "const mockFile='{ \"foo\": \"version\", \"version\": \"1.2.3\" }';await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,'{ \"foo\": \"version\", \"version\": \"1.2.4\" }')",
                       "err": {},
-                      "uuid": "dec5e049-4468-466e-b230-e0d28f3e9be1",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "63e428f1-1746-40a0-8664-40059279406f",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     },
@@ -617,8 +617,8 @@
                       "context": null,
                       "code": "const mockFile='{ \"description\": \"the \\\\\"version\\\\\" field\", \"version\": \"1.2.3\" }';await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,'{ \"description\": \"the \\\\\"version\\\\\" field\", \"version\": \"1.2.4\" }')",
                       "err": {},
-                      "uuid": "5eddb289-187b-4025-9cc2-97b70c693cbc",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "38220143-c948-4f0b-804a-0ccc66c19a51",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     },
@@ -626,7 +626,7 @@
                       "title": "should reject if there is only a nested version and leave the file untouched",
                       "fullTitle": "Utils updateVersionJson() top-level version with other \"version\" keys should reject if there is only a nested version and leave the file untouched",
                       "timedOut": false,
-                      "duration": 1,
+                      "duration": 0,
                       "state": "passed",
                       "speed": "fast",
                       "pass": true,
@@ -635,8 +635,8 @@
                       "context": null,
                       "code": "const mockFile=`{\n  \"scripts\": {\n    \"version\": \"x\"\n  }\n}`;await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await assert.rejects((0,import_src.updateVersionJson)(filePath,context),/Failed to replace version in/);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,mockFile)",
                       "err": {},
-                      "uuid": "ea33cad7-aeb8-4116-893d-05fdc820e6e2",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "e9f215d6-be4e-4ee4-991b-20009eaa6733",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     },
@@ -644,7 +644,7 @@
                       "title": "should reject if the top-level version is not a string and leave the file untouched",
                       "fullTitle": "Utils updateVersionJson() top-level version with other \"version\" keys should reject if the top-level version is not a string and leave the file untouched",
                       "timedOut": false,
-                      "duration": 1,
+                      "duration": 0,
                       "state": "passed",
                       "speed": "fast",
                       "pass": true,
@@ -653,8 +653,8 @@
                       "context": null,
                       "code": "const mockFile='{ \"version\": 123 }';await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await assert.rejects((0,import_src.updateVersionJson)(filePath,context),/Failed to replace version in/);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,mockFile)",
                       "err": {},
-                      "uuid": "c4b8348b-c022-4437-8ad9-804a6d0bdf70",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "7070272d-b26a-4e3a-8510-2cbebdff0e53",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     },
@@ -671,40 +671,40 @@
                       "context": null,
                       "code": "const mockFile=`{\n  \"name\": \"@sebbo2002/semantic-release-jsr\",\n  \"type\": \"module\",\n  \"version\": \"1.2.3\",\n  \"scripts\": {\n    \"test\": \"mocha\",\n    \"version\": \"npx changeset version\"\n  }\n}`;await(0,import_promises.writeFile)(filePath,mockFile,\"utf8\");const context={logger:{log:__name(()=>{},\"log\")},nextRelease:{version:\"1.2.4\"}};await(0,import_src.updateVersionJson)(filePath,context);const updatedFile=await(0,import_promises.readFile)(filePath,\"utf8\");assert.strictEqual(updatedFile,`{\n  \"name\": \"@sebbo2002/semantic-release-jsr\",\n  \"type\": \"module\",\n  \"version\": \"1.2.4\",\n  \"scripts\": {\n    \"test\": \"mocha\",\n    \"version\": \"npx changeset version\"\n  }\n}`)",
                       "err": {},
-                      "uuid": "1fe2c2a4-8891-4537-8444-1dd25a98f7c5",
-                      "parentUUID": "259da518-a639-4073-86de-396ef6ed00e9",
+                      "uuid": "fefae002-2cec-4e01-bf4d-ffe5d62b89dd",
+                      "parentUUID": "237eb6f4-cf39-438e-9cde-f0f448a90fb9",
                       "isHook": false,
                       "skipped": false
                     }
                   ],
                   "suites": [],
                   "passes": [
-                    "d28e3fc3-5cea-477a-bd1a-c2efccc6d44a",
-                    "4ca208c4-0d29-4f4f-81c5-2b867050fcde",
-                    "c08ec054-60e6-47ec-9093-fb1596428b7f",
-                    "25297b8b-0bb5-4298-b339-6e0826dfad98",
-                    "dec5e049-4468-466e-b230-e0d28f3e9be1",
-                    "5eddb289-187b-4025-9cc2-97b70c693cbc",
-                    "ea33cad7-aeb8-4116-893d-05fdc820e6e2",
-                    "c4b8348b-c022-4437-8ad9-804a6d0bdf70",
-                    "1fe2c2a4-8891-4537-8444-1dd25a98f7c5"
+                    "40c06968-1b03-4021-afe1-c94b7f792a75",
+                    "f2dec243-a931-4836-b0f3-c9e5b5ee4426",
+                    "2d11ccde-a325-4d78-9ae7-bfbaf306ff3c",
+                    "95a69bd5-bacc-4fd4-b8c0-e443e5e35b08",
+                    "63e428f1-1746-40a0-8664-40059279406f",
+                    "38220143-c948-4f0b-804a-0ccc66c19a51",
+                    "e9f215d6-be4e-4ee4-991b-20009eaa6733",
+                    "7070272d-b26a-4e3a-8510-2cbebdff0e53",
+                    "fefae002-2cec-4e01-bf4d-ffe5d62b89dd"
                   ],
                   "failures": [],
                   "pending": [],
                   "skipped": [],
-                  "duration": 5,
+                  "duration": 4,
                   "root": false,
                   "rootEmpty": false,
                   "_timeout": 2000
                 }
               ],
               "passes": [
-                "ff15bbeb-ba70-48af-8344-9b8ae974654f"
+                "165bec7b-fa0f-4d83-ba31-938b95fe6016"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 0,
+              "duration": 1,
               "root": false,
               "rootEmpty": false,
               "_timeout": 2000
